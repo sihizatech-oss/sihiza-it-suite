@@ -5,11 +5,6 @@ import shutil
 import threading
 from pathlib import Path
 
-import gi
-
-gi.require_version("Gtk", "3.0")
-from gi.repository import GLib, Gtk  # noqa: E402
-
 TARGET_DIRS = {"node_modules", ".venv", "venv", "target", "__pycache__", ".pytest_cache"}
 
 
@@ -47,7 +42,12 @@ def scan_dev_caches(base_dir: str, max_depth: int = 4) -> list[tuple[bool, str, 
     return sorted(results, key=lambda x: x[3], reverse=True)
 
 
-def open_diskpulse_window(parent: Gtk.Window | None = None) -> Gtk.Window:
+def open_diskpulse_window(parent=None):
+    import gi
+
+    gi.require_version("Gtk", "3.0")
+    from gi.repository import GLib, Gtk
+
     win = Gtk.Window(title="Sihiza DiskPulse — Limpiador Dev")
     if parent:
         win.set_transient_for(parent)

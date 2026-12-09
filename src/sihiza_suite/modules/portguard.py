@@ -6,11 +6,6 @@ import signal
 import subprocess
 import threading
 
-import gi
-
-gi.require_version("Gtk", "3.0")
-from gi.repository import GLib, Gtk  # noqa: E402
-
 
 def list_listening_ports() -> list[tuple[str, str, str, str]]:
     """Return list of (port, proto, pid, process_name) for listening sockets."""
@@ -35,7 +30,12 @@ def list_listening_ports() -> list[tuple[str, str, str, str]]:
     return sorted(rows, key=lambda x: int(x[0]) if x[0].isdigit() else 99999)
 
 
-def open_portguard_window(parent: Gtk.Window | None = None) -> Gtk.Window:
+def open_portguard_window(parent=None):
+    import gi
+
+    gi.require_version("Gtk", "3.0")
+    from gi.repository import GLib, Gtk
+
     win = Gtk.Window(title="Sihiza PortGuard — Puertos Locales")
     if parent:
         win.set_transient_for(parent)

@@ -7,11 +7,6 @@ import threading
 import time
 from pathlib import Path
 
-import gi
-
-gi.require_version("Gtk", "3.0")
-from gi.repository import GLib, Gtk  # noqa: E402
-
 
 def parse_ssh_config(path: str | None = None) -> list[dict]:
     p = Path(path or (Path.home() / ".ssh" / "config"))
@@ -56,7 +51,12 @@ def _probe_tcp(host: str, port: int) -> str:
         return "Offline"
 
 
-def open_quickssh_window(parent: Gtk.Window | None = None) -> Gtk.Window:
+def open_quickssh_window(parent=None):
+    import gi
+
+    gi.require_version("Gtk", "3.0")
+    from gi.repository import GLib, Gtk
+
     win = Gtk.Window(title="Sihiza QuickSSH — Servidores")
     if parent:
         win.set_transient_for(parent)

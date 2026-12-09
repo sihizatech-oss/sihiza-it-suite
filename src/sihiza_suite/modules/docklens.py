@@ -4,11 +4,6 @@ import shutil
 import subprocess
 import threading
 
-import gi
-
-gi.require_version("Gtk", "3.0")
-from gi.repository import GLib, Gtk  # noqa: E402
-
 
 def list_containers() -> tuple[bool, list[tuple[str, str, str, str]]]:
     """Return (docker_ok, [(id, name, image, status), ...])."""
@@ -33,7 +28,12 @@ def list_containers() -> tuple[bool, list[tuple[str, str, str, str]]]:
         return False, []
 
 
-def open_docklens_window(parent: Gtk.Window | None = None) -> Gtk.Window:
+def open_docklens_window(parent=None):
+    import gi
+
+    gi.require_version("Gtk", "3.0")
+    from gi.repository import GLib, Gtk
+
     win = Gtk.Window(title="Sihiza DockLens — Contenedores Docker")
     if parent:
         win.set_transient_for(parent)
